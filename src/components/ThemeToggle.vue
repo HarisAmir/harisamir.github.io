@@ -23,17 +23,15 @@ function toggle() {
   try { localStorage.setItem('haris-theme', preference) } catch { /* Still works when storage is unavailable. */ }
 }
 onMounted(() => {
-  const system = matchMedia('(prefers-color-scheme: dark)')
   preference = readPreference()
-  const sync = () => apply(preference ?? (system.matches ? 'dark' : 'light'))
+  const sync = () => apply(preference ?? 'dark')
   const storage = (event: StorageEvent) => {
     if (event.key === 'haris-theme' || event.key === null) { preference = readPreference(); sync() }
   }
   sync()
   ready.value = true
-  system.addEventListener('change', sync)
   window.addEventListener('storage', storage)
-  cleanup = () => { system.removeEventListener('change', sync); window.removeEventListener('storage', storage) }
+  cleanup = () => { window.removeEventListener('storage', storage) }
 })
 onBeforeUnmount(() => cleanup())
 </script>

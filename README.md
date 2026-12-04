@@ -35,13 +35,13 @@ npm run preview
 | `assets-src/publications/` | Publication figure |
 | `assets-src/point-cloud.png` | Office reconstruction figure |
 | `public/affiliations/` | The three active affiliation logos |
-| `public/documents/Haris_Amir_CV_ML_W.pdf` | Downloadable résumé |
+| `public/documents/Haris_CV_LA.pdf` | Downloadable résumé |
 | `public/documents/german-french-translation.pdf` | Translation project report |
 | `public/documents/continual-event-detection.pdf` | Event-detection project report |
 
 The three active PDFs live only in `public/documents/` and are tracked in Git. Replace those files to update the documents; Vite serves them directly during development and copies them into `dist/documents/` for deployment. Do not delete this folder. Media builds prepare the responsive photos, project/publication figures, and comparison videos from their source assets. Dependencies and generated media are ignored by Git and remain available locally.
 
-DLS3D is listed under Publications with an “Under review” badge; its private manuscript is not included in deployment. Its paper and code remain “Coming soon”. The paired videos play at their original speed; DLS3D holds its final frame until the baseline ends, then both restart together.
+DLS3D is listed under Publications with an “Under review” badge; its private manuscript is not included in deployment. Its Paper link opens the arXiv preprint; GitHub remains “Coming soon”. The paired videos play at their original speed; DLS3D holds its final frame until the baseline ends, then both restart together.
 
 ## Checks
 
@@ -95,4 +95,4 @@ Every successful push to `main` publishes automatically. Upload the source proje
 
 Official guidance: [Creating a GitHub Pages site](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site) and [custom GitHub Pages workflows](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
 
-The navbar theme switch follows the device’s light/dark setting on a first visit. A manual choice is saved in local storage and restored on future visits. Both palettes also support reduced motion.
+The site defaults to dark on a first visit, regardless of the device’s theme setting. The navbar switch lets visitors choose light or dark. A manual choice is saved in local storage and restored on future visits. Both palettes also support reduced motion.

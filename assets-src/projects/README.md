@@ -2,6 +2,7 @@
 
 These prepared assets are committed so production builds need only Node and Sharp, not PDF or video conversion tools.
 
+- `hand-tracking.png`: original `output.png` from https://github.com/HarisAmir/Hand-Tracking (main branch).
 - `events-architecture.png`: Figure 1, page 4 of the supplied event-detection report.
 - `events-qualitative-baselines.png`: Figure 3, page 7 of the event-detection report (Freeze & Add versus fine-tuning).
 - `events-qualitative-continual.png`: Figure 4, page 8 (supervision alone versus supervision with distillation).

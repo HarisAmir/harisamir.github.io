@@ -1,4 +1,4 @@
-import type { Project } from './projects'
+import type { Project, ProjectFigure } from './projects'
 
 export interface Publication {
   id: string
@@ -8,6 +8,7 @@ export interface Publication {
   status: string
   authors: { name: string; highlight?: boolean }[]
   image: { src: string; large: string; width: number; height: number; alt: string; caption: string }
+  figures?: ProjectFigure[]
   summary: string
   contributions: string[]
   links: { label: string; href: string; icon: 'paper' | 'arxiv' | 'project' | 'github' | 'dataset' | 'poster' }[]
@@ -32,6 +33,10 @@ export const publications: Publication[] = [
       alt: 'ReConText3D overview: Toys4K-CL base and novel classes, and a comparison showing replay preserves horse generation while learning dogs, unlike naive fine-tuning.',
       caption: 'Toys4K-CL and continual text-to-3D generation: learning new concepts while retaining earlier ones.',
     },
+    figures: [
+      { src: '/publications/recontext3d-base-classes-1200.webp', large: '/publications/recontext3d-base-classes-2400.webp', alt: 'Base-class text-to-3D generations from TRELLIS and Shap-E: ground truth, base training, fine-tuning, L2-SP, and ReConText3D, showing a plane, chair, tractor, and rocking horse.', caption: 'Comparing retained generation quality across continual-learning methods on TRELLIS and Shap-E.' },
+      { src: '/publications/recontext3d-novel-classes-1200.webp', large: '/publications/recontext3d-novel-classes-2400.webp', alt: 'Novel-class text-to-3D generations of a humanoid robot and a low-poly fox, comparing ground truth, fine-tuning, L2-SP, and ReConText3D on TRELLIS and Shap-E.', caption: 'Comparing newly learned concepts across fine-tuning, L2-SP, and ReConText3D.' },
+    ],
     summary: 'A replay-based framework that helps text-to-3D models learn new categories without losing the ability to generate previously learned concepts.',
     contributions: [
       'Introduces continual text-to-3D generation and a model-agnostic replay framework.',
@@ -57,7 +62,7 @@ export const publications: Publication[] = [
   },
 ]
 
-// Research submissions retain their comparisons while the manuscripts are private.
+// Research submissions include comparisons and links to available preprints.
 export const underReviewPublications: Project[] = [
   {
     slug: 'dls3d',
@@ -70,7 +75,9 @@ export const underReviewPublications: Project[] = [
       '**3D detection:** **19–22% lower latency** and **34–42% fewer active parameters** on NVIDIA GV100, with **comparable mAP scores**.',
       '**BEV segmentation:** **24% lower latency** and **27% fewer active parameters**, with **comparable mIoU**.',
     ],
-    figures: [], links: [], forthcoming: ['Paper', 'GitHub'],
+    figures: [],
+    links: [{ label: 'Paper', href: 'https://arxiv.org/abs/2612.03469', icon: 'paper' }],
+    forthcoming: ['GitHub'],
     comparison: {
       baseline: '/projects/dls3d-baseline.mp4', ours: '/projects/dls3d-ours.mp4',
       baselinePoster: '/projects/dls3d-baseline.webp', oursPoster: '/projects/dls3d-ours.webp',

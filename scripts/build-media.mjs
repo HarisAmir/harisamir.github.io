@@ -3,8 +3,12 @@ import { mkdir, copyFile, readdir } from 'node:fs/promises'
 
 await mkdir('public/profile', { recursive: true })
 await mkdir('public/publications', { recursive: true })
-for (const width of [1200, 2400]) {
-  await sharp('assets-src/publications/recontext3d.png').resize({ width }).webp({ quality: 92 }).toFile(`public/publications/recontext3d-${width}.webp`)
+for (const file of await readdir('assets-src/publications')) {
+  if (!file.endsWith('.png')) continue
+  for (const width of [1200, 2400]) {
+    await sharp(`assets-src/publications/${file}`).resize({ width }).webp({ quality: 92 })
+      .toFile(`public/publications/${file.replace(/\.png$/, '')}-${width}.webp`)
+  }
 }
 // Preserve the full supplied photograph without cropping.
 for (const width of [640, 1280]) {

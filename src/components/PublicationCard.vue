@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import type { Publication } from '../data/publications'
 import ResourceIcon from './ResourceIcon.vue'
+import ProjectGallery from './ProjectGallery.vue'
 const props = defineProps<{ publication: Publication }>()
 const copyStatus = ref('')
+const galleryFigures = computed(() => [{ src: props.publication.image.src, large: props.publication.image.large, alt: props.publication.image.alt, caption: props.publication.image.caption }, ...(props.publication.figures ?? [])])
 async function copyCitation() {
   try {
     await navigator.clipboard.writeText(props.publication.bibtex)
@@ -14,7 +16,8 @@ async function copyCitation() {
 
 <template>
   <article class="publication-card" :aria-labelledby="`${publication.id}-title`">
-    <figure class="publication-figure">
+    <ProjectGallery v-if="publication.figures?.length" :figures="galleryFigures" :title="publication.title" />
+    <figure v-else class="publication-figure">
       <div class="figure-label mono"><span>Figures</span><span>Overview / 01</span></div>
       <a class="publication-image" :href="publication.image.large" target="_blank" rel="noopener">
         <img :src="publication.image.src" :srcset="`${publication.image.src} 1200w, ${publication.image.large} 2400w`" sizes="(max-width: 900px) calc(100vw - 40px), 38vw" :width="publication.image.width" :height="publication.image.height" :alt="publication.image.alt" decoding="async" />

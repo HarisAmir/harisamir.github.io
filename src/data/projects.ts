@@ -1,4 +1,4 @@
-export interface ProjectFigure { src: string; alt: string; caption: string }
+export interface ProjectFigure { src: string; large?: string; alt: string; caption: string }
 export interface Project {
   slug: string; title: string; summary: string;
   tags: string[]; highlights: string[]; figures: ProjectFigure[];
@@ -45,6 +45,20 @@ export const projects: Project[] = [
       { src: '/projects/point-cloud-bathroom.webp', alt: 'Colorized 3D point-cloud reconstruction of a bathroom from the project repository.', caption: 'Bathroom reconstruction. A second indoor scene processed with the same pipeline.' },
     ],
     links: [{ label: 'GitHub', href: 'https://github.com/HarisAmir/AICI-Point-Cloud-Generation', icon: 'github' }],
+  },
+  {
+    slug: 'hand-tracking',
+    title: 'Hand Tracking & Finger-Joint Analysis',
+    tags: ['Python', 'Computer Vision', 'OpenCV', 'MediaPipe'],
+    summary: 'Tracks hand landmarks in webcam or video footage and measures finger-joint angles with MediaPipe and OpenCV.',
+    highlights: [
+      'Overlays hand connections, landmark indices, and finger-joint angles on each frame.',
+      'Exports an annotated video and per-frame angle measurements as JSON.',
+    ],
+    figures: [
+      { src: '/projects/hand-tracking.webp', alt: 'Two hands with detected landmarks, numbered finger joints, and measured joint angles overlaid on the video frame.', caption: 'Hand tracking. Landmark connections and finger-joint angle measurements from the project’s demonstration.' },
+    ],
+    links: [{ label: 'GitHub', href: 'https://github.com/HarisAmir/Hand-Tracking', icon: 'github' }],
   },
   {
     slug: 'german-french-translation',

@@ -16,7 +16,7 @@ function update() {
     <div class="figure-label mono"><span>Figures</span><span aria-live="polite">{{ String(active + 1).padStart(2, '0') }} / {{ String(figures.length).padStart(2, '0') }}</span></div>
     <div ref="track" class="gallery-track" tabindex="0" :aria-label="`${title}: scroll through figures`" @scroll.passive="update" @keydown.right.prevent="go(Math.min(active + 1, figures.length - 1))" @keydown.left.prevent="go(Math.max(active - 1, 0))">
       <figure v-for="(figure, index) in figures" :key="figure.src" class="gallery-slide" aria-roledescription="slide" :aria-label="`${index + 1} of ${figures.length}`">
-        <a :href="figure.src" target="_blank" rel="noopener" :tabindex="active === index ? 0 : -1" class="gallery-image" :aria-label="`View full figure: ${figure.caption}`"><img :src="figure.src" :alt="figure.alt" width="1440" height="900" loading="lazy" decoding="async" /></a>
+        <a :href="figure.large || figure.src" target="_blank" rel="noopener" :tabindex="active === index ? 0 : -1" class="gallery-image" :aria-label="`View full figure: ${figure.caption}`"><img :src="figure.src" :srcset="figure.large ? `${figure.src} 1200w, ${figure.large} 2400w` : undefined" sizes="(max-width: 900px) calc(100vw - 40px), 38vw" :alt="figure.alt" width="1440" height="900" loading="lazy" decoding="async" /></a>
         <figcaption>{{ figure.caption }}</figcaption>
       </figure>
     </div>
